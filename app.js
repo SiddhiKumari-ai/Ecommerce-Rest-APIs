@@ -1,6 +1,8 @@
 const express = require('express')
 const app = express()
 const mongoose = require('mongoose')
+const userRoute = require('./Routes/user')
+
 
 const connectDB = async()=>{
     try
@@ -17,6 +19,11 @@ const connectDB = async()=>{
 }
 
 connectDB()
+
+
+app.use(express.json())
+
+app.use('/user',userRoute)
 
 
 module.exports = app
