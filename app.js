@@ -2,6 +2,8 @@ const express = require('express')
 const app = express()
 const mongoose = require('mongoose')
 const userRoute = require('./Routes/user')
+const productRoute = require('./routes/product')
+const fileUpload = require('express-fileupload')
 
 
 const connectDB = async()=>{
@@ -23,6 +25,13 @@ connectDB()
 
 app.use(express.json())
 
+
+app.use(fileUpload({
+    useTempFiles : true
+}))
+
+
+app.use('/product',productRoute)
 app.use('/user',userRoute)
 
 
